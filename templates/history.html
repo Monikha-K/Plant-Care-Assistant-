@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Plant Care - History</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #3e7b27 50%, #6ab04c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #27ae60, #2ecc71, #58d68d);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { font-size: 2em; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.2);
+        }
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 30px;
+        }
+        .history-item {
+            background: #f1f8e9;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #27ae60;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .plant-info h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .plant-info p {
+            color: #6c757d;
+        }
+        .health-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+        }
+        .score-1, .score-2 { background: #8b0000; }
+        .score-3 { background: #d84315; }
+        .score-4 { background: #1b5e20; }
+        .score-5 { background: #0d47a1; }
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Prediction History</h1>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">🏠 Home</a>
+                <a href="{{ url_for('logout') }}">🚪 Logout</a>
+            </div>
+        </div>
+        
+        <div class="content">
+            {% if history %}
+                {% for item in history %}
+                <div class="history-item">
+                    <div class="plant-info">
+                        <h3>{{ item[0] }}</h3>
+                        <p>{{ item[3].strftime('%Y-%m-%d %H:%M') }} | Confidence: {{ "%.1f"|format(item[2]) }}%</p>
+                    </div>
+                    <div class="health-badge score-{{ item[1] }}">
+                        Score: {{ item[1] }}/5
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <h3>No predictions yet</h3>
+                    <p>Start analyzing your plants to see history here!</p>
+                    <a href="{{ url_for('index') }}" style="color: #27ae60;">Analyze Plants</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

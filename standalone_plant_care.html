@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Plant Care Assistant - Standalone Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .form-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .results-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .results-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .health-score {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .score-1, .score-2 { background: #ffebee; color: #c62828; }
+        .score-3 { background: #fff3e0; color: #ef6c00; }
+        .score-4 { background: #e8f5e8; color: #2e7d32; }
+        .score-5 { background: #e3f2fd; color: #1565c0; }
+
+        .health-score h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .recommendations {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .recommendations h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .recommendation-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #4CAF50;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Plant Care Assistant</h1>
+            <p>AI-powered plant health analysis and care recommendations (Demo Version)</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>📋 Plant Information</h2>
+                <form id="plantForm">
+                    <div class="form-group">
+                        <label for="plant_type">Plant Type:</label>
+                        <select id="plant_type" name="plant_type" required>
+                            <option value="">Select plant type</option>
+                            <option value="Aeschynanthus radicans">Aeschynanthus radicans</option>
+                            <option value="Agave americana">Agave americana</option>
+                            <option value="Aglaonema commutatum">Aglaonema commutatum (Chinese Evergreen)</option>
+                            <option value="Alocasia amazonica">Alocasia amazonica</option>
+                            <option value="Alocasia polly">Alocasia polly</option>
+                            <option value="Aloe aristata">Aloe aristata</option>
+                            <option value="Aloe vera">Aloe vera (Aloe Vera)</option>
+                            <option value="Anthurium andraeanum">Anthurium andraeanum (Flamingo Flower)</option>
+                            <option value="Anthurium crystallinum">Anthurium crystallinum</option>
+                            <option value="Aspidistra elatior">Aspidistra elatior</option>
+                            <option value="Asplenium nidus">Asplenium nidus</option>
+                            <option value="Begonia maculata">Begonia maculata (Polka Dot Begonia)</option>
+                            <option value="Begonia rex">Begonia rex</option>
+                            <option value="Begonia semperflorens">Begonia semperflorens</option>
+                            <option value="Begonia tuberhybrida">Begonia tuberhybrida</option>
+                            <option value="Caladium bicolor">Caladium bicolor</option>
+                            <option value="Calathea lancifolia">Calathea lancifolia</option>
+                            <option value="Calathea makoyana">Calathea makoyana</option>
+                            <option value="Calathea orbifolia">Calathea orbifolia</option>
+                            <option value="Calathea roseopicta">Calathea roseopicta</option>
+                            <option value="Ceropegia woodii">Ceropegia woodii</option>
+                            <option value="Chamaedorea elegans">Chamaedorea elegans</option>
+                            <option value="Chlorophytum bichetii">Chlorophytum bichetii</option>
+                            <option value="Chlorophytum comosum">Chlorophytum comosum (Spider Plant)</option>
+                            <option value="Chlorophytum orchidastrum">Chlorophytum orchidastrum</option>
+                            <option value="Cissus rhombifolia">Cissus rhombifolia</option>
+                            <option value="Clivia miniata">Clivia miniata</option>
+                            <option value="Codiaeum pictum">Codiaeum pictum</option>
+                            <option value="Codiaeum variegatum">Codiaeum variegatum (Croton)</option>
+                            <option value="Coleus blumei">Coleus blumei</option>
+                            <option value="Cordyline fruticosa">Cordyline fruticosa</option>
+                            <option value="Cordyline terminalis">Cordyline terminalis</option>
+                            <option value="Crassula ovata">Crassula ovata</option>
+                            <option value="Croton petra">Croton petra</option>
+                            <option value="Ctenanthe burle-marxii">Ctenanthe burle-marxii</option>
+                            <option value="Cyclamen persicum">Cyclamen persicum</option>
+                            <option value="Dieffenbachia amoena">Dieffenbachia amoena</option>
+                            <option value="Dieffenbachia seguine">Dieffenbachia seguine (Dumb Cane)</option>
+                            <option value="Dracaena fragrans">Dracaena fragrans</option>
+                            <option value="Dracaena marginata">Dracaena marginata</option>
+                            <option value="Dracaena reflexa">Dracaena reflexa</option>
+                            <option value="Dracaena trifasciata">Dracaena trifasciata (Snake Plant)</option>
+                            <option value="Echeveria elegans">Echeveria elegans</option>
+                            <option value="Epiphyllum oxypetalum">Epiphyllum oxypetalum</option>
+                            <option value="Epipremnum aureum">Epipremnum aureum (Golden Pothos)</option>
+                            <option value="Ficus benjamina">Ficus benjamina</option>
+                            <option value="Ficus elastica">Ficus elastica</option>
+                            <option value="Ficus lyrata">Ficus lyrata (Fiddle Leaf Fig)</option>
+                            <option value="Ficus microcarpa">Ficus microcarpa</option>
+                            <option value="Fittonia albivenis">Fittonia albivenis</option>
+                            <option value="Gardenia jasminoides">Gardenia jasminoides</option>
+                            <option value="Gynura aurantiaca">Gynura aurantiaca</option>
+                            <option value="Haworthia fasciata">Haworthia fasciata</option>
+                            <option value="Hedera helix">Hedera helix</option>
+                            <option value="Hibiscus rosa-sinensis">Hibiscus rosa-sinensis</option>
+                            <option value="Hoya carnosa">Hoya carnosa</option>
+                            <option value="Hoya pubicalyx">Hoya pubicalyx</option>
+                            <option value="Hypoestes phyllostachya">Hypoestes phyllostachya</option>
+                            <option value="Impatiens walleriana">Impatiens walleriana</option>
+                            <option value="Justicia brandegeeana">Justicia brandegeeana</option>
+                            <option value="Kalanchoe blossfeldiana">Kalanchoe blossfeldiana</option>
+                            <option value="Kentia palm">Kentia palm</option>
+                            <option value="Lithops species">Lithops species</option>
+                            <option value="Maranta leuconeura">Maranta leuconeura</option>
+                            <option value="Monstera adansonii">Monstera adansonii</option>
+                            <option value="Monstera deliciosa">Monstera deliciosa (Swiss Cheese Plant)</option>
+                            <option value="Monstera standleyana">Monstera standleyana</option>
+                            <option value="Neoregelia carolinae">Neoregelia carolinae</option>
+                            <option value="Nephrolepis exaltata">Nephrolepis exaltata (Boston Fern)</option>
+                            <option value="Oxalis triangularis">Oxalis triangularis</option>
+                            <option value="Pachira aquatica">Pachira aquatica</option>
+                            <option value="Peperomia argyreia">Peperomia argyreia</option>
+                            <option value="Peperomia caperata">Peperomia caperata</option>
+                            <option value="Peperomia obtusifolia">Peperomia obtusifolia (Baby Rubber Plant)</option>
+                            <option value="Peperomia polybotrya">Peperomia polybotrya</option>
+                            <option value="Philodendron bipinnatifidum">Philodendron bipinnatifidum</option>
+                            <option value="Philodendron brasil">Philodendron brasil</option>
+                            <option value="Philodendron hederaceum">Philodendron hederaceum (Heartleaf Philodendron)</option>
+                            <option value="Philodendron scandens">Philodendron scandens</option>
+                            <option value="Pilea peperomioides">Pilea peperomioides</option>
+                            <option value="Piper ornatum">Piper ornatum</option>
+                            <option value="Plectranthus verticillatus">Plectranthus verticillatus</option>
+                            <option value="Polyscias fruticosa">Polyscias fruticosa</option>
+                            <option value="Pothos marble queen">Pothos marble queen</option>
+                            <option value="Rhapis excelsa">Rhapis excelsa</option>
+                            <option value="Rhododendron simsii">Rhododendron simsii</option>
+                            <option value="Sansevieria cylindrica">Sansevieria cylindrica (Cylindrical Snake Plant)</option>
+                            <option value="Sansevieria moonshine">Sansevieria moonshine</option>
+                            <option value="Sansevieria trifasciata">Sansevieria trifasciata</option>
+                            <option value="Schefflera arboricola">Schefflera arboricola (Umbrella Tree)</option>
+                            <option value="Schlumbergera truncata">Schlumbergera truncata</option>
+                            <option value="Scindapsus pictus">Scindapsus pictus</option>
+                            <option value="Sedum morganianum">Sedum morganianum</option>
+                            <option value="Senecio rowleyanus">Senecio rowleyanus</option>
+                            <option value="Spathiphyllum wallisii">Spathiphyllum wallisii (Peace Lily)</option>
+                            <option value="Strelitzia reginae">Strelitzia reginae</option>
+                            <option value="Syngonium erythrophyllum">Syngonium erythrophyllum</option>
+                            <option value="Syngonium podophyllum">Syngonium podophyllum</option>
+                            <option value="Tillandsia cyanea">Tillandsia cyanea</option>
+                            <option value="Tradescantia fluminensis">Tradescantia fluminensis</option>
+                            <option value="Tradescantia pallida">Tradescantia pallida</option>
+                            <option value="Tradescantia zebrina">Tradescantia zebrina (Wandering Jew)</option>
+                            <option value="Vriesea splendens">Vriesea splendens</option>
+                            <option value="Yucca elephantipes">Yucca elephantipes</option>
+                            <option value="Zamioculcas zamiifolia">Zamioculcas zamiifolia (ZZ Plant)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Height (cm):</label>
+                        <input type="number" id="height" name="height" step="0.1" min="0" value="25" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="leaf_count">Leaf Count:</label>
+                        <input type="number" id="leaf_count" name="leaf_count" min="0" value="30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new_growth">New Growth Count:</label>
+                        <input type="number" id="new_growth" name="new_growth" min="0" value="5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="soil_moisture">Soil Moisture (%):</label>
+                        <input type="number" id="soil_moisture" name="soil_moisture" step="0.1" min="0" max="100" value="45" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temperature">Room Temperature (°C):</label>
+                        <input type="number" id="temperature" name="temperature" step="0.1" min="0" max="50" value="22" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="humidity">Humidity (%):</label>
+                        <input type="number" id="humidity" name="humidity" step="0.1" min="0" max="100" value="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pest">Pest Presence:</label>
+                        <select id="pest" name="pest" required>
+                            <option value="None">None</option>
+                            <option value="Aphids">Aphids</option>
+                            <option value="Spider mites">Spider mites</option>
+                            <option value="Fungus gnats">Fungus gnats</option>
+                            <option value="Whiteflies">Whiteflies</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pest_severity">Pest Severity:</label>
+                        <select id="pest_severity" name="pest_severity" required>
+                            <option value="None">None</option>
+                            <option value="Low">Low</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        🔍 Analyze Plant Health
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-section">
+                <h2>📊 Analysis Results</h2>
+                <div id="results">
+                    <p style="text-align: center; color: #6c757d; padding: 40px;">
+                        Fill out the form and click "Analyze Plant Health" to get your results.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple rule-based prediction for demo
+        function predictPlantHealth(data) {
+            let score = 3; // Start with average
+            let recommendations = [];
+            
+            // Adjust based on conditions
+            if (data.pest !== 'None') {
+                if (data.pest_severity === 'High') {
+                    score -= 2;
+                    recommendations.push("🚨 Treat for pests immediately - high severity detected!");
+                } else if (data.pest_severity === 'Moderate') {
+                    score -= 1;
+                    recommendations.push("⚠️ Monitor and treat pests");
+                } else {
+                    recommendations.push("🐛 Keep monitoring for pest activity");
+                }
+            }
+            
+            if (data.soil_moisture < 30) {
+                score -= 1;
+                recommendations.push("💧 Increase watering - soil moisture is low");
+            } else if (data.soil_moisture > 70) {
+                score -= 1;
+                recommendations.push("⚠️ Reduce watering - soil is too wet");
+            }
+            
+            if (data.temperature < 18) {
+                score -= 1;
+                recommendations.push("🌡️ Move to warmer location");
+            } else if (data.temperature > 30) {
+                score -= 1;
+                recommendations.push("❄️ Move to cooler location");
+            }
+            
+            if (data.humidity < 40) {
+                recommendations.push("💨 Increase humidity around the plant");
+            } else if (data.humidity > 80) {
+                recommendations.push("🌬️ Improve air circulation - humidity too high");
+            }
+            
+            if (data.new_growth > 5) {
+                score += 1;
+                recommendations.push("🌱 Great growth rate - plant is thriving!");
+            }
+            
+            // Ensure score is within valid range
+            score = Math.max(1, Math.min(5, score));
+            
+            if (score <= 2) {
+                recommendations.unshift("🚨 Plant needs immediate attention!");
+            } else if (score === 3) {
+                recommendations.unshift("⚠️ Monitor plant closely");
+            } else if (score >= 4) {
+                recommendations.unshift("✅ Plant is healthy!");
+            }
+            
+            const healthStatus = {
+                1: "Poor",
+                2: "Fair", 
+                3: "Good",
+                4: "Very Good",
+                5: "Excellent"
+            };
+            
+            return {
+                health_score: score,
+                health_status: healthStatus[score],
+                confidence: Math.random() * 20 + 70, // Simulate 70-90% confidence
+                recommendations: recommendations
+            };
+        }
+
+        document.getElementById('plantForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Convert form data to object
+            for (let [key, value] of formData.entries()) {
+                if (['height', 'leaf_count', 'new_growth', 'soil_moisture', 'temperature', 'humidity'].includes(key)) {
+                    data[key] = parseFloat(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Get prediction
+            const result = predictPlantHealth(data);
+            
+            // Display results
+            displayResults(result);
+        });
+        
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('results');
+            
+            resultsDiv.innerHTML = `
+                <div class="health-score score-${result.health_score}">
+                    <h3>Health Score: ${result.health_score}/5</h3>
+                    <p><strong>${result.health_status}</strong></p>
+                    <p>Confidence: ${result.confidence.toFixed(1)}%</p>
+                </div>
+                
+                <div class="recommendations">
+                    <h4>🎯 Care Recommendations:</h4>
+                    ${result.recommendations.map(rec => 
+                        `<div class="recommendation-item">${rec}</div>`
+                    ).join('')}
+                </div>
+            `;
+        }
+
+        // Load sample data for Aloe vera
+        document.getElementById('plant_type').value = 'Aloe vera';
+    </script>
+</body>
+</html>
